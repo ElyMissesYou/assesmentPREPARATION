@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Quiz</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 200px;
+}
+</style>
+</head>
+<body>
+
+<h1>Quiz Game</h1>
+
+<h2 id="question">Question</h2>
+
+<button onclick="checkAnswer(0)" id="btn0"></button>
+<button onclick="checkAnswer(1)" id="btn1"></button>
+<button onclick="checkAnswer(2)" id="btn2"></button>
+<button onclick="checkAnswer(3)" id="btn3"></button>
+
+<h3>Score: <span id="score">0</span></h3>
+
+<p id="feedback" style="font-weight:bold;"></p>
+
+<script>
+
+let questions = [
+    {
+        q: "What is 2 + 2?",
+        choices: ["3", "4", "5", "6"],
+        answer: 1
+    },
+    {
+        q: "What color is the sky?",
+        choices: ["Green", "Blue", "Red", "Yellow"],
+        answer: 1
+    },
+    {
+        q: "Which animal barks?",
+        choices: ["Cat", "Cow", "Dog", "Fish"],
+        answer: 2
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = questions[current].q;
+
+    for (let i = 0; i < 4; i++) {
+        document.getElementById("btn" + i).innerText = questions[current].choices[i];
+    }
+}
+
+function checkAnswer(choice) {
+    let feedback = document.getElementById("feedback");
+
+    if (choice === questions[current].answer) {
+        score++;
+        document.getElementById("score").innerText = score;
+        feedback.innerText = "Correct!";
+        feedback.style.color = "green";
+    } else {
+        feedback.innerText = "Wrong!";
+        feedback.style.color = "red";
+    }
+
+    current++;
+
+    if (current >= questions.length) {
+        alert("Quiz Finished! Your score: " + score);
+        current = 0;
+        score = 0;
+        document.getElementById("score").innerText = score;
+    }
+
+    loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

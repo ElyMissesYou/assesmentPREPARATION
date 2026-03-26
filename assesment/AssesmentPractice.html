@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Fruit Store</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+.fruit {
+    border: 1px solid black;
+    margin: 10px;
+    padding: 10px;
+    display: inline-block;
+}
+
+button {
+    padding: 5px 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Fruit Store</h1>
+
+<div class="fruit">
+<h3>Apple</h3>
+<p>₱20</p>
+<button onclick="addToCart(20)">Add to Cart</button>
+</div>
+
+<div class="fruit">
+<h3>Banana</h3>
+<p>₱10</p>
+<button onclick="addToCart(10)">Add to Cart</button>
+</div>
+
+<div class="fruit">
+<h3>Mango</h3>
+<p>₱30</p>
+<button onclick="addToCart(30)">Add to Cart</button>
+</div>
+
+<h2>Total: ₱<span id="total">0</span></h2>
+
+<script>
+let total = 0;
+
+function addToCart(price) {
+    total += price;
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
+
+
+<hr><hr>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flag Search</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+#flag {
+    font-size: 100px;
+    margin: 20px;
+}
+
+button {
+    font-size: 20px;
+    padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Flag Search</h1>
+
+<input type="text" id="search" placeholder="Type country..." onkeyup="searchFlag()">
+
+<div id="flag">🇵🇭</div>
+
+<button onclick="prevFlag()">⬅</button>
+<button onclick="nextFlag()">➡</button>
+
+<script>
+
+let flags = [
+    {country: "philippines", flag: "🇵🇭"},
+    {country: "japan", flag: "🇯🇵"},
+    {country: "usa", flag: "🇺🇸"},
+    {country: "canada", flag: "🇨🇦"},
+    {country: "korea", flag: "🇰🇷"},
+    {country: "china", flag: "🇨🇳"},
+    {country: "germany", flag: "🇩🇪"},
+    {country: "france", flag: "🇫🇷"},
+    {country: "brazil", flag: "🇧🇷"},
+    {country: "india", flag: "🇮🇳"}
+];
+
+let index = 0;
+
+function showFlag() {
+    document.getElementById("flag").innerText = flags[index].flag;
+}
+
+function nextFlag() {
+    index++;
+    if (index >= flags.length) index = 0;
+    showFlag();
+}
+
+function prevFlag() {
+    index--;
+    if (index < 0) index = flags.length - 1;
+    showFlag();
+}
+
+function searchFlag() {
+    let text = document.getElementById("search").value.toLowerCase();
+
+    for (let i = 0; i < flags.length; i++) {
+        if (flags[i].country.includes(text)) {
+            index = i;
+            showFlag();
+            break;
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
+<br><br>
+<hr><hr>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Quiz</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 200px;
+}
+</style>
+</head>
+<body>
+
+<h1>Quiz Game</h1>
+
+<h2 id="question">Question</h2>
+
+<button onclick="checkAnswer(0)" id="btn0"></button>
+<button onclick="checkAnswer(1)" id="btn1"></button>
+<button onclick="checkAnswer(2)" id="btn2"></button>
+<button onclick="checkAnswer(3)" id="btn3"></button>
+
+<h3>Score: <span id="score">0</span></h3>
+
+<script>
+
+let questions = [
+    {
+        q: "What is 2 + 2?",
+        choices: ["3", "4", "5", "6"],
+        answer: 1
+    },
+    {
+        q: "What color is the sky?",
+        choices: ["Green", "Blue", "Red", "Yellow"],
+        answer: 1
+    },
+    {
+        q: "Which animal barks?",
+        choices: ["Cat", "Cow", "Dog", "Fish"],
+        answer: 2
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = questions[current].q;
+
+    for (let i = 0; i < 4; i++) {
+        document.getElementById("btn" + i).innerText = questions[current].choices[i];
+    }
+}
+
+function checkAnswer(choice) {
+    if (choice === questions[current].answer) {
+        score++;
+        document.getElementById("score").innerText = score;
+    }
+
+    current++;
+
+    if (current >= questions.length) {
+        alert("Quiz Finished!");
+        current = 0;
+        score = 0;
+        document.getElementById("score").innerText = score;
+    }
+
+    loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
+```

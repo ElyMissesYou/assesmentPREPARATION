@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Country Explorer</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+  <div class="container py-5 d-flex flex-column align-items-center">
+
+    <h1 class="mb-4">CUNTry Explorer</h1>
+
+    <!-- Search -->
+    <div class="input-group mb-4" style="max-width: 360px;">
+      <input type="text" id="searchInput" class="form-control" placeholder="Search country...">
+      <button class="btn btn-dark" onclick="search()">Search</button>
+    </div>
+
+    <!-- Card -->
+    <div class="card p-4 text-center shadow-sm">
+
+      <!-- Carousel -->
+      <div class="d-flex align-items-center justify-content-center gap-3 mb-3">
+        <button id="prevBtn" class="btn btn-outline-secondary" onclick="prev()">←</button>
+        <img id="flagImg" src="" alt="Flag" class="flag-img">
+        <button id="nextBtn" class="btn btn-outline-secondary" onclick="next()">→</button>
+      </div>
+
+      <h4 id="countryName" class="mb-1"></h4>
+      <p id="counter" class="text-muted small mb-0"></p>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

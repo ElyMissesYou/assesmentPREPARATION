@@ -1,0 +1,20 @@
+.flag-img {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #ccc;
+  display: block;
+  flex-shrink: 0;
+}
+
+.card {
+  width: 360px !important;
+  min-width: 360px;
+}
+
+#prevBtn:disabled,
+#nextBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
